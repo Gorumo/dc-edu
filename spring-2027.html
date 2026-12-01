@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Расписание · ВШ ЦК ОУМ · весна 2027</title>
+<style>
+  :root{--bg:#0f1115;--card:#181b22;--card2:#1f232c;--line:#2a2f3a;--txt:#e8eaf0;--muted:#9aa3b2;--accent:#6aa0ff;--kz:#e0723b;--ad:#3b9ae0;--mik:#9b6ae0;--nit:#3bcf8e;--eng:#e0c23b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.4}
+  header{padding:20px 22px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:10}
+  h1{margin:0;font-size:19px;font-weight:650}.sub{color:var(--muted);font-size:12.5px;margin-top:3px}.sub a{color:var(--accent)}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}.ctl{display:flex;flex-direction:column;gap:3px}.ctl label{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  select{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px;min-width:170px}
+  .count{font-size:12px;color:var(--muted);margin-left:auto}
+  main{padding:18px 22px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}
+  .section{grid-column:1/-1;margin:8px 0 -7px;font-size:16px;font-weight:650;color:var(--txt)}.section small{font-weight:400;color:var(--muted);font-size:12px;margin-left:7px}
+  .mod{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}.mhead{padding:13px 15px;background:linear-gradient(135deg,#222733,#1a1e26);border-bottom:1px solid var(--line)}
+  .mtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.mname{font-weight:650;font-size:15px}.mday{font-size:12px;color:var(--accent);font-weight:600;letter-spacing:.04em}.mmeta{margin-top:7px;display:flex;flex-wrap:wrap;gap:5px}
+  .chip{font-size:11px;background:var(--card2);border:1px solid var(--line);padding:2px 8px;border-radius:20px;color:var(--muted)}.chip.venue{color:#ffd9a8;border-color:#5a4530}.chip.fmt{color:#a8d5ff;border-color:#2c4866}
+  .subs{margin-top:8px;font-size:11.5px;color:var(--muted)}.subs b{color:var(--txt);font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;background:#15181f}
+  td.time{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums;font-size:11.5px}td.time b{display:block;color:var(--txt);font-size:13px}
+  .lesson{display:block;border-left:3px solid var(--accent);padding-left:7px}.lesson b{display:block;font-weight:600;color:var(--txt)}.lesson small{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}.lesson.k{border-color:var(--kz)}.lesson.a{border-color:var(--ad)}.lesson.m{border-color:var(--mik)}.lesson.n{border-color:var(--nit)}.lesson.e{border-color:var(--eng)}.lesson.pending-time{border-left-color:#ff4d5a;background:rgba(255,77,90,.1);padding:5px 7px;border-radius:5px}.lesson.pending-time b{color:#ff818a}.time-pending{display:inline-block;background:#b4232a;color:#fff;border-radius:5px;padding:2px 6px;font-weight:700;font-size:10px}
+  .dates{margin:0;padding:9px 14px 12px;display:flex;gap:5px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.date{border:1px solid var(--line);background:#15181f;border-radius:6px;padding:3px 6px;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}.date.red{color:#ff7373;border-color:#603439}.date small{display:block;color:#9aa3b2;font-size:9px;line-height:1.2;margin-top:2px}.date small.mark{color:#a8d5ff}.date small.exam{color:#ffcf47;font-weight:650}
+  .wave-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.wave-heading{margin:2px 0 -7px}
+  .wave .mhead{background:linear-gradient(135deg,#26303f,#1b2029)}.wave .mname{font-size:14px}.wave table{font-size:12px}.wave .mmeta{margin-top:7px}
+  .source{grid-column:1/-1;color:var(--muted);font-size:11.5px;padding:4px 2px}.source a{color:var(--accent)}
+  .stream-trigger,.teacher-trigger{cursor:pointer;border-bottom:1px dashed rgba(106,160,255,.55);outline:none}
+  .stream-trigger:hover,.stream-trigger:focus,.teacher-trigger:hover,.teacher-trigger:focus{color:#9dc0ff}
+  .no-teacher{display:inline-block;background:#ffcf47;color:#19150b;border:1px solid #ffdf78;border-radius:6px;padding:1px 7px;font-size:10.5px;font-weight:750;line-height:1.55}
+  #pop{position:fixed;z-index:50;background:var(--card2);border:1px solid var(--accent);border-radius:10px;padding:11px 13px;max-width:300px;box-shadow:0 8px 28px rgba(0,0,0,.55);font-size:13px;display:none;animation:pf .12s ease}
+  @keyframes pf{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  #pop .pf{font-weight:650;margin-bottom:5px;color:var(--txt)}#pop .pl{font-size:12px;color:var(--muted);margin-top:3px}#pop .pl b{color:var(--txt);font-weight:600}
+  #pop.pinned{border-color:var(--accent);box-shadow:0 8px 28px rgba(0,0,0,.7),0 0 0 1px var(--accent);user-select:text;-webkit-user-select:text}
+  #pop .pclose{margin-top:9px;padding-top:7px;border-top:1px solid var(--line);font-size:11.5px;color:var(--accent);cursor:pointer;display:inline-block;user-select:none}#pop .pclose:hover{text-decoration:underline}
+  @media(max-width:760px){.wave-row{grid-template-columns:1fr}}
+  @media(max-width:560px){main{grid-template-columns:1fr;padding:14px}header{padding:16px}.section{font-size:15px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Расписание занятий · ВШ ЦК ОУМ</h1>
+  <div class="sub">Весенний семестр 2027 · <a href="raspisanie.html">расписание 2026–2027 →</a> · <a href="lektoram.html">версия для лекторов →</a></div>
+  <div class="controls">
+    <div class="ctl"><label for="program">Программа</label><select id="program"><option value="all">Все программы</option><option value="mag">Магистратура</option><option value="bach">Бакалавриат</option></select></div>
+    <div class="ctl"><label for="day">День недели</label><select id="day"><option value="all">Все дни</option></select></div>
+    <div class="ctl"><label for="module">Модуль / волна</label><select id="module"><option value="all">Все модули и волны</option></select></div>
+    <span class="count" id="count"></span>
+  </div>
+</header>
+<main id="grid"></main>
+<div id="pop" role="tooltip" aria-live="polite"></div>
+<script>
+const mag = [
+ {name:'Модуль 1',day:'СРЕДА',dates:['10.02.2027','17.02.2027','24.02.2027','03.03.2027','10.03.2027','17.03.2027','24.03.2027','31.03.2027','07.04.2027'],tags:{'24.03.2027':'КРОН','31.03.2027':'ОЧНО-ДИСТ','07.04.2027':'ПА/Диф. зачёт'},subs:'ИЛТ, МНЦ БТТ, ФПИиКТ, ЦМиБТ',rooms:['1428','Дист / 2403'],times:[['5','15:30–17:00'],['6','17:10–18:40'],['7','18:50–20:20'],['8','20:30–22:00']],lessons:[[['AI Thinking (Мод 1) 1.1','Колцун Никита Валерьевич','e'],['','']], [['ИИ-м: НТА (Мод 1) 1.1','Колцун Никита Валерьевич','n'],['ИИ-м: НТА (Мод 1) ON 1.4','Двойникова Анастасия Александровна','n']], [['ИИ-м: НТА (Мод 1) 1.2','Колцун Никита Валерьевич','n'],['ИИ-м: AC (Мод 1/Прод) 1.1','Поляк Марк Дмитриевич','a']], [['ИИ-м: НТА (Мод 1) 1.3','Колцун Никита Валерьевич','n'],['ИИ-м: AC (Мод 1/Прод) 1.2','Поляк Марк Дмитриевич','a']]]},
+ {name:'Модуль 2',day:'ЧЕТВЕРГ',dates:['04.02.2027','11.02.2027','18.02.2027','25.02.2027','04.03.2027','11.03.2027','18.03.2027','25.03.2027','01.04.2027'],tags:{'18.03.2027':'ГРИВА','25.03.2027':'ОЧНО-ДИСТ','01.04.2027':'ПА/Диф. зачёт'},subs:'ИМРиП, НОЦ Инфохимии, ЦРИИС',rooms:['Дист','402'],times:[['5','15:30–17:00'],['6','17:10–18:40'],['7','18:50–20:20'],['8','20:30–22:00']],lessons:[[['ИИ-м: НТА (Мод 2) ON 1.1','Акопян Анжела Артаковна','n'],['','']], [['ИИ-м: НТА (Мод 2) ON 1.2','Акопян Анжела Артаковна','n'],['AI Thinking (Мод 2) ON 1.1','Азимов Рустам Шухратуллович','e']], [['ИИ-м: НТА (Мод 2) ON 1.3','Акопян Анжела Артаковна','n'],['AI Thinking (Мод 2) ON 1.2','Азимов Рустам Шухратуллович','e']], [['ИИ-м: НТА (Мод 2) ON 1.4','Акопян Анжела Артаковна','n'],['ИИ-м: AC (Мод 2/Прод) 1.1','Носань Марк Михайлович','a']]]},
+ {name:'Модуль 3',day:'СУББОТА',dates:['06.02.2027','13.02.2027','20.02.2027','27.02.2027','06.03.2027','13.03.2027','20.03.2027','27.03.2027','03.04.2027'],tags:{'20.03.2027':'ГРИВА','27.03.2027':'ОЧНО-ДИСТ','03.04.2027':'ПА/Диф. зачёт'},subs:'ИМ, ИПСПД, ФСУиР, ФХБИ, ШРВ, НОЦ ФиОИ',rooms:['410','418'],times:[['2','09:50–11:20'],['3','11:30–13:00'],['4','13:10–15:00'],['5','15:30–17:00']],lessons:[[['ИИ-м: НТА (Мод 3) 1.1','Азимов Рустам Шухратуллович','n'],['ИИ-м: НТА (Мод 3) ON 1.5','Медянкин Виктор Николаевич','n']], [['ИИ-м: НТА (Мод 3) 1.2','Азимов Рустам Шухратуллович','n'],['ИИ-м: AC (Мод 3/Прод) 1.1','Носань Марк Михайлович','a','time','Согласование: перенос на 9:50']], [['ИИ-м: НТА (Мод 3) 1.3','Азимов Рустам Шухратуллович','n'],['ИИ-м: НТА (Мод 3) 1.4','Преподаватель','n']], [['AI Thinking (Мод 3) 1.1 / F.AI','Азимов Рустам Шухратуллович','e'],['Г.ИИ-м: НТА (Мод 3) 1.1','Преподаватель','n']]]},
+ {name:'Модуль 4',day:'ЧЕТВЕРГ',dates:['08.04.2027','15.04.2027','22.04.2027','29.04.2027','06.05.2027','13.05.2027','20.05.2027','27.05.2027','03.06.2027','10.06.2027'],special:{'29.04.2027':'red'},tags:{'20.05.2027':'БИРЖА','27.05.2027':'ОЧНО-ДИСТ','10.06.2027':'ПА/Диф. зачёт'},subs:'ФТМИ',rooms:['550','Дист'],times:[['2','09:50–11:20'],['3','11:30–13:00'],['4','13:10–15:00'],['5','15:30–17:00'],['6','17:10–18:40'],['7','18:50–20:20'],['8','20:30–22:00']],lessons:[[['ИИ-м: AC (Мод 4/Прод) 1.1','Носань Марк Михайлович','a'],['','']], [['ИИ-м: НТА (Мод 4) 1.1','Азимов Рустам Шухратуллович','n'],['','']], [['ИИ-м: НТА (Мод 4) 1.2','Азимов Рустам Шухратуллович','n'],['','']], [['ИИ-м: НТА (Мод 4) 1.3','Азимов Рустам Шухратуллович','n'],['ИИ-м: НТА (Мод 4) ON 1.4','Акопян Анжела Артаковна','n']], [['',''],['ИИ-м: НТА (Мод 4) ON 1.5','Акопян Анжела Артаковна','n']], [['',''],['ИИ-м: НТА (Мод 4) ON 1.6','Акопян Анжела Артаковна','n']], [['',''],['ИИ-м: НТА (Мод 4) ON 1.7','Акопян Анжела Артаковна','n']]]},
+ {name:'Модуль 5',day:'СУББОТА',dates:['10.04.2027','17.04.2027','24.04.2027','01.05.2027','08.05.2027','15.05.2027','22.05.2027','29.05.2027','05.06.2027','12.06.2027','19.06.2027'],special:{'01.05.2027':'red','12.06.2027':'red'},tags:{'22.05.2027':'ЛОМО','29.05.2027':'ОЧНО-ДИСТ','19.06.2027':'ПА/Диф. зачёт'},subs:'ИВИТШ, ОЦ ЭИС, ФБИТ, ФизФ',rooms:['1223','1221'],times:[['2','09:50–11:20'],['3','11:30–13:00'],['4','13:10–15:00'],['5','15:30–17:00']],lessons:[[['AI Thinking (Мод 5) 1.1','Азимов Рустам Шухратуллович','e'],['ИИ-м: НТА (Мод 5) 1.4','Преподаватель','n']], [['ИИ-м: НТА (Мод 5) 1.1','Азимов Рустам Шухратуллович','n'],['ИИ-м: AC (Мод 5/Прод) 1.1','Носань Марк Михайлович','a','time','Согласование: перенос на 9:50']], [['ИИ-м: НТА (Мод 5) 1.2','Азимов Рустам Шухратуллович','n'],['ИИ-м: НТА (Мод 5) ON 1.5','Медянкин Виктор Николаевич','n']], [['ИИ-м: НТА (Мод 5) 1.3','Азимов Рустам Шухратуллович','n'],['','']]]},
+ {name:'Модуль 6',day:'СРЕДА',dates:['14.04.2027','21.04.2027','28.04.2027','05.05.2027','12.05.2027','19.05.2027','26.05.2027','02.06.2027','09.06.2027','16.06.2027'],special:{'28.04.2027':'red'},tags:{'26.05.2027':'ЛОМО','02.06.2027':'ОЧНО-ДИСТ','16.06.2027':'ПА/Диф. зачёт'},subs:'ИДУ, ПИШ ИТМО, ФПИн, ФЭТ',rooms:['4103 / 1223','1122'],times:[['5','15:30–17:00'],['6','17:10–18:40'],['7','18:50–20:20'],['8','20:30–22:00']],lessons:[[['AI Thinking (Мод 6) ON 1.1','Колцун Никита Валерьевич','e'],['','']], [['ИИ-м: НТА (Мод 6) 1.1','Колцун Никита Валерьевич','n'],['ИИ-м: НТА (Мод 6) 1.4','Двойникова Анастасия Александровна','n']], [['ИИ-м: НТА (Мод 6) 1.2','Колцун Никита Валерьевич','n'],['ИИ-м: НТА (Мод 6) 1.5','Двойникова Анастасия Александровна','n']], [['ИИ-м: НТА (Мод 6) 1.3','Колцун Никита Валерьевич','n'],['ИИ-м: AC (Мод 6/Прод) 1.1','Поляк Марк Дмитриевич','a']]]}
+];
+const bach = [
+ {name:'Вторник · 4 волна',day:'ВТОРНИК',parity:'Нечётная',weeks:'3, 5, 7, 9, 11, 13, 15, 17',subs:'БИТ',rooms:['306 П','311 П'],times:[['3','11:30–13:00'],['4','13:30–15:00'],['5','15:30–17:00'],['6','17:10–18:40'],['7','18:50–20:20']],lessons:[[['',''],['','']], [['',''],['','']], [['ДкОИИ 4 (ШИИК1) N 1.1','Муравья Никита Романович','m'],['ДкОИИ 4 (ШИИК1) N 1.2','Голубева Антонина Станиславовна','m']], [['ДкОИИ 4 (ШИИК1) N 1.3','Муравья Никита Романович','m'],['ДкОИИ 4 (ШИИК1) N 1.4','Голубева Антонина Станиславовна','m']], [['',''],['','']]]},
+ {name:'Пятница · 1 волна',day:'ПЯТНИЦА',parity:'Нечётная',weeks:'1, 3, 5, 7, 9, 11, 13, 15',subs:'МНОЦ ФН; ПИиКТ; ФТМИ; ФЭТ',rooms:['2403 К','1428 К'],times:[['3','11:30–13:00'],['4','13:30–15:00'],['5','15:30–17:00'],['6','17:10–18:40'],['7','18:50–20:20']],lessons:[[['',''],['ДкОИИ 1 (ШИИК1) U 1.3','Санников Максим Витальевич','m']], [['ДкОИИ 1 (ШИИК1) P 1.1','Преподаватель','m','time','Согласование: перенос на 18:50 · Синицын'],['ДкОИИ 1 (ШИИК1) U 1.4','Санников Максим Витальевич','m']], [['ДкОИИ 1 (ШИИК1) U 1.1','Смирнов Игорь Сергеевич','m'],['ДкОИИ 1 (ШИИК1) U 1.2','Преподаватель','m']], [['ДкОИИ 1 (ШИИК1) GVн 1.1','Смирнов Игорь Сергеевич','m'],['','']], [['',''],['','']]]},
+ {name:'Вторник · 2 волна',day:'ВТОРНИК',parity:'Чётная',weeks:'2, 6, 8, 10, 12, 14, 16 · 28.05.2027',subs:'НОЦ ФиОИ; НОЦ Инфохимии; СУиР; ШРВ',rooms:['410 Гр','418 Гр'],times:[['3','11:30–13:00'],['4','13:30–15:00'],['5','15:30–17:00'],['6','17:10–18:40'],['7','18:50–20:20']],lessons:[[['',''],['','']], [['',''],['','']], [['ДкОИИ 2 (ШИИК1) OVф 1.1','Романов Алексей Андреевич','m'],['ДкОИИ 2 (ШИИК1) OVф 1.2','Голубева Антонина Станиславовна','m']], [['ДкОИИ 2 (ШИИК1) R 1.1','Муравья Никита Романович','m'],['ДкОИИ 2 (ШИИК1) R 1.2','Голубева Антонина Станиславовна','m']], [['ДкОИИ 2 (ШИИК2) J 1.1','Муравья Никита Романович','m'],['ДкОИИ 2 (ШИИК2) J 1.2','Преподаватель','m']]]},
+ {name:'Пятница · 3 волна',day:'ПЯТНИЦА',parity:'Чётная',weeks:'2, 4, 6, 8, 10, 12, 14, 16',subs:'ИДУ; ИЛТ; ФХБИ; СУиР; ШРВ',rooms:['410 Гр','418 Гр'],times:[['3','11:30–13:00'],['4','13:30–15:00'],['5','15:30–17:00'],['6','17:10–18:40'],['7','18:50–20:20']],lessons:[[['',''],['','']], [['',''],['','']], [['ДкОИИ 3 (ШИИК1) HL 1.1','Санников Максим Витальевич','m'],['ДкОИИ 3 (ШИИК1) HL 1.2','Преподаватель','m']], [['ДкОИИ 3 (ШИИК1) R 1.1','Санников Максим Витальевич','m'],['ДкОИИ 3 (ШИИК1) R 1.2','Смирнов Игорь Сергеевич','m']], [['ДкОИИ 3 (ШИИК1) JC 1.1','Синицын Александр Александрович','m'],['ДкОИИ 3 (ШИИК1) JC 1.2','Смирнов Игорь Сергеевич','m']] ]}
+];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shortTeacher(full){const parts=String(full).trim().split(/\s+/);return parts[0]+' '+parts.slice(1).map(x=>x[0]+'.').join('')}
+function lessonCell(item){if(!item||!item[0])return '<td><span class="empty">—</span></td>';const [title,teacher,color,status,statusText]=item;const noTeacher=!teacher||teacher==='Преподаватель';return `<td><span class="lesson ${esc(color||'')} ${status==='time'?'pending-time':''}"><b class="stream-trigger" tabindex="0" data-stream="${esc(title)}">${esc(title)}</b>${noTeacher?'<small><span class="no-teacher">👤 не указан</span></small>':`<small>👤 <span class="teacher-trigger" tabindex="0" data-teacher="${esc(teacher)}">${esc(shortTeacher(teacher))}</span></small>`}${status==='time'?`<small><span class="time-pending">${esc(statusText||'Согласование времени')}</span></small>`:''}</span></td>`}
+function magCard(m){const dates=m.dates.map(d=>`<span class="date ${m.special?.[d]||''}">${d}${m.tags?.[d]?`<small class="${m.tags[d].includes('зачёт')?'exam':'mark'}">${esc(m.tags[d])}</small>`:''}</span>`).join('');const rows=m.times.map((t,i)=>`<tr><td class="time"><b>${t[0]}</b>${t[1]}</td>${lessonCell(m.lessons[i]?.[0])}${lessonCell(m.lessons[i]?.[1])}</tr>`).join('');return `<article class="mod" data-program="mag" data-day="${m.day}" data-module="${m.name}"><div class="mhead"><div class="mtop"><span class="mname">${m.name}</span><span class="mday">${m.day} · ${m.dates[0]}</span></div><div class="mmeta"><span class="chip venue">📍 ${m.rooms.join(' · ')}</span><span class="chip fmt">МАГИСТРАТУРА · ${m.dates.length} занятий</span></div><div class="subs">Подразделения: <b>${m.subs}</b></div></div><div class="dates">${dates}</div><table><thead><tr><th>Пара</th><th>${m.rooms[0]}</th><th>${m.rooms[1]}</th></tr></thead><tbody>${rows}</tbody></table></article>`}
+function bachCard(m){const rows=m.times.map((t,i)=>`<tr><td class="time"><b>${t[0]}</b>${t[1]}</td>${lessonCell(m.lessons[i]?.[0])}${lessonCell(m.lessons[i]?.[1])}</tr>`).join('');return `<article class="mod wave" data-program="bach" data-day="${m.day}" data-module="${m.name}"><div class="mhead"><div class="mtop"><span class="mname">${m.name}</span><span class="mday">${m.parity} · ${m.weeks}</span></div><div class="mmeta"><span class="chip venue">📍 ${m.rooms.join(' · ')}</span><span class="chip fmt">БАКАЛАВРИАТ</span></div><div class="subs">ОП: <b>${esc(m.subs)}</b></div></div><table><thead><tr><th>Пара</th><th>${m.rooms[0]}</th><th>${m.rooms[1]}</th></tr></thead><tbody>${rows}</tbody></table></article>`}
+const grid=document.getElementById('grid'),program=document.getElementById('program'),day=document.getElementById('day'),module=document.getElementById('module');
+for(const d of [...new Set(mag.map(x=>x.day))].sort()) day.insertAdjacentHTML('beforeend',`<option value="${d}">${d}</option>`);
+for(const d of [...new Set(bach.map(x=>x.day))].sort()) if(![...day.options].some(o=>o.value===d)) day.insertAdjacentHTML('beforeend',`<option value="${d}">${d}</option>`);
+for(const x of mag) module.insertAdjacentHTML('beforeend',`<option value="${x.name}">${x.name}</option>`);
+for(const x of bach) module.insertAdjacentHTML('beforeend',`<option value="${x.name}">${x.name}</option>`);
+function render(){const p=program.value,d=day.value,m=module.value;const showMag=p!=='bach',showBach=p!=='mag';let html='',n=0;if(showMag){const a=mag.filter(x=>(d==='all'||x.day===d)&&(m==='all'||x.name===m));if(a.length){html+='<h2 class="section">Магистратура <small>Поток 1 · модули 1–3, затем поток 2 · модули 4–6</small></h2>'+a.map(magCard).join('');n+=a.length}}if(showBach){const a=bach.filter(x=>(d==='all'||x.day===d)&&(m==='all'||x.name===m));if(a.length){html+='<h2 class="section">Бакалавриат <small>потоки по волнам и неделям</small></h2>';for(const parity of ['Нечётная','Чётная']){const cards=a.filter(x=>x.parity===parity);if(cards.length){html+=`<h3 class="section wave-heading">${parity} неделя</h3><div class="wave-row">${cards.map(bachCard).join('')}</div>`;n+=cards.length}}}}html+='<div class="source">Потоки бакалавриата и их образовательные программы: <a href="https://docs.google.com/spreadsheets/d/1cpllz5oY2lV1VbO_AzLNVkyrn6g9-8SHAuwjLOAgQkM/edit?gid=1336311343#gid=1336311343" target="_blank" rel="noopener">таблица «Потоки Весна 27»</a>. Даты и аудитории магистратуры — по весеннему расписанию.</div>';grid.innerHTML=html;document.getElementById('count').textContent=`Показано карточек: ${n}`}
+[program,day,module].forEach(x=>x.addEventListener('change',render));render();
+const pop=document.getElementById('pop');let popPinned=false;
+const streamPrograms=[
+ [/\bN 1\./,'БИТ','Технологии защиты информации 2026'],
+ [/\bU 1\.[12]\b/,'ФТМИ','Технологии и инновации 2026'],
+ [/\bU 1\.[34]\b/,'ФТМИ','Бизнес-информатика и управление на основе данных 2026'],
+ [/\bP 1\./,'ПИиКТ','Компьютерные технологии в дизайне 2026'],
+ [/GVн/,'ФЭТ','Экобезопасность и устойчивое развитие'],
+ [/OVф 1\.1/,'НОЦ ФиОИ','Физика фотонных технологий 2026'],
+ [/OVф 1\.2/,'НОЦ Инфохимии','Инфохимия 2026'],
+ [/\bR 1\./,'СУиР','Робототехника и искусственный интеллект 2026'],
+ [/\bJ 1\./,'ШРВ','Технологии разработки компьютерных игр 2025'],
+ [/HL 1\.1/,'ИЛТ','Лазерные технологии 2026'],
+ [/HL 1\.2/,'ФХБИ','Биоинженерия 2026'],
+ [/JC 1\.1/,'ИДУ / ШРВ','Инновационные технологии; геймдизайн и продюсирование компьютерных игр'],
+ [/JC 1\.2/,'ШРВ','Технологии разработки компьютерных игр 2026']
+];
+const teacherTelegram={'Муравья Никита Романович':'nmuravya','Смирнов Игорь Сергеевич':'igor_sssmirnov','Санников Максим Витальевич':'sannikov4','Азимов Рустам Шухратуллович':'rustamazimov95','Колцун Никита Валерьевич':'KoltsNik','Двойникова Анастасия Александровна':'nastya_dvoynikova','Акопян Анжела Артаковна':'nglicae','Носань Марк Михайлович':'doyouseemegod','Поляк Марк Дмитриевич':'m_polyak','Медянкин Виктор Николаевич':'vmediankin','Синицын Александр Александрович':'Sannitsa'};
+const teacherIsu={'Голубева Антонина Станиславовна':'310766'};
+function streamDetails(title){
+  const match=streamPrograms.find(([re])=>re.test(title));
+  const mod=title.match(/(?:Мод|Mod)\s*(\d+)/i);
+  if(match)return {op:match[1],program:match[2]};
+  if(mod)return {op:`Магистратура · модуль ${mod[1]}`,program:title.includes(' ON ')?'Онлайн-поток':'Поток дисциплины магистратуры'};
+  return {op:'Бакалавриат',program:'Поток по направлению дисциплины'};
+}
+function showPop(el,pin=false){
+  const title=el.dataset.stream,teacher=el.dataset.teacher;
+  if(title){const info=streamDetails(title);pop.innerHTML=`<div class="pf">${esc(title)}</div><div class="pl">ОП: <b>${esc(info.op)}</b></div><div class="pl">Направление: <b>${esc(info.program)}</b></div>`;}
+  else if(teacher){const tg=teacherTelegram[teacher];pop.innerHTML=`<div class="pf">${esc(teacher)}</div><div class="pl">Преподаватель</div>${teacherIsu[teacher]?`<div class="pl">ИСУ: <b>${teacherIsu[teacher]}</b></div>`:''}${tg?`<div class="pl"><a href="https://t.me/${esc(tg)}" target="_blank" rel="noopener">@${esc(tg)}</a></div>`:''}`;}
+  else return;
+  popPinned=!!pin;pop.classList.toggle('pinned',popPinned);if(popPinned)pop.innerHTML+='<div class="pclose">✕ закрыть</div>';pop.style.display='block';
+  const r=el.getBoundingClientRect();let top=r.bottom+8,left=r.left;const pw=pop.offsetWidth,ph=pop.offsetHeight;if(left+pw>innerWidth-10)left=innerWidth-pw-10;if(top+ph>innerHeight-10)top=r.top-ph-8;pop.style.left=Math.max(10,left)+'px';pop.style.top=Math.max(10,top)+'px';
+}
+function hidePop(){pop.style.display='none';popPinned=false;pop.classList.remove('pinned');}
+const POP_SEL='.stream-trigger,.teacher-trigger';
+document.addEventListener('mouseover',e=>{if(popPinned)return;const el=e.target.closest(POP_SEL);if(el)showPop(el);});
+document.addEventListener('mouseout',e=>{if(popPinned)return;if(e.target.closest(POP_SEL)&&!e.relatedTarget?.closest('#pop'))hidePop();});
+document.addEventListener('focusin',e=>{if(popPinned)return;const el=e.target.closest(POP_SEL);if(el)showPop(el);});
+document.addEventListener('click',e=>{if(e.target.closest('.pclose')){hidePop();return;}if(e.target.closest('#pop'))return;const el=e.target.closest(POP_SEL);if(el){e.stopPropagation();showPop(el,true);}else hidePop();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePop();});
+addEventListener('scroll',()=>{if(!popPinned)hidePop();},true);
+</script>
+</body>
+</html>
